@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Casamento | Nome & Nome</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d4a373; /* Tom bronze/dourado moderno */
+            --bg: #fefae0;
+            --text: #606c38;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            text-align: center;
+        }
+
+        /* Header / Banner */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80'); /* Foto de exemplo */
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        .date {
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* Countdown */
+        .countdown {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .time-box {
+            background: rgba(255,255,255,0.2);
+            padding: 10px;
+            border-radius: 8px;
+            min-width: 60px;
+            backdrop-filter: blur(5px);
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* Seções */
+        section {
+            padding: 60px 20px;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .story-img {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .btn-rsvp {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .btn-rsvp:hover {
+            transform: scale(1.05);
+            background-color: #bc8a5f;
+        }
+
+        footer {
+            padding: 40px;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <p>SALVE ESTA DATA</p>
+        <h1>Maria & João</h1>
+        <p class="date">15 de Novembro de 2025</p>
+
+        <div class="countdown">
+            <div class="time-box"><span id="days">00</span>Dias</div>
+            <div class="time-box"><span id="hours">00</span>Horas</div>
+            <div class="time-box"><span id="mins">00</span>Mins</div>
+        </div>
+    </header>
+
+    <section id="historia">
+        <h2>Nossa História</h2>
+        <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=600&q=80" alt="Casal" class="story-img">
+        <p>Tudo começou com um café despretensioso e hoje estamos aqui, prestes a dizer o 'sim' mais importante das nossas vidas. Queremos compartilhar cada segundo dessa alegria com vocês.</p>
+    </section>
+
+    <section id="rsvp" style="background-color: #fff; border-radius: 20px;">
+        <h2>Confirme sua Presença</h2>
+        <p>Para nos ajudar na organização, por favor confirme sua presença até o dia 15/10.</p>
+        <a href="https://wa.me/seunumeroaqui" class="btn-rsvp">CONFIRMAR VIA WHATSAPP</a>
+    </section>
+
+    <footer>
+        <p>Feito com ❤️ por Nome & Nome</p>
+    </footer>
+
+    <script>
+        // Lógica simples do Cronômetro
+        const weddingDate = new Date("Nov 15, 2025 16:00:00").getTime();
+
+        setInterval(function() {
+            const now = new Date().getTime();
+            const diff = weddingDate - now;
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+            document.getElementById("days").innerHTML = d;
+            document.getElementById("hours").innerHTML = h;
+            document.getElementById("mins").innerHTML = m;
+        }, 1000);
+    </script>
+
+</body>
+</html>
